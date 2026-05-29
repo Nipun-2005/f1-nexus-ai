@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+  --f1-red: #E10600;
+  --bg-dark: #121212;
+  --panel-dark: rgba(20, 20, 20, 0.85);
+  --text-light: #F0F0F0;
+  --text-muted: #A0A0A0;
+  --border-glass: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  min-height: 100vh;
+  /* Carbon fiber pattern aesthetic */
+  background-image: 
+    radial-gradient(circle, #252525 1px, transparent 1px),
+    radial-gradient(circle, #252525 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.glass-panel {
+  background: var(--panel-dark);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px 0 rgba(225, 6, 0, 0.15);
+  border-color: rgba(225, 6, 0, 0.4);
+}
+
+.f1-btn {
+  background-color: var(--f1-red);
+  color: #fff;
+  border: none;
+  padding: 0.8rem 1.6rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: 0.9rem;
+}
+
+.f1-btn:hover {
+  background-color: #B30500;
+  box-shadow: 0 4px 15px rgba(225, 6, 0, 0.5);
+  transform: scale(1.02);
+}
+
+.f1-btn-outline {
+  background: transparent;
+  color: var(--f1-red);
+  border: 1px solid var(--f1-red);
+}
+
+.f1-btn-outline:hover {
+  background: var(--f1-red);
+  color: #fff;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #fff, var(--f1-red), #fff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.nav-link {
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--f1-red);
+}
